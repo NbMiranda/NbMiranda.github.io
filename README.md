@@ -17,7 +17,7 @@ Site estático (HTML + CSS + JS puro, zero dependências). Pronto pra Cloudflare
 Usa [FormSubmit](https://formsubmit.co) — sem backend.
 
 **Primeiro envio precisa de ativação:** envie uma mensagem de teste pelo site.
-Você vai receber um e-mail do FormSubmit em `nathan.miranda@pedbot.com.br`
+Você vai receber um e-mail do FormSubmit em `nathanbmiranda@hotmail.com`
 pedindo pra confirmar. Clique no link de confirmação e o formulário passa a
 funcionar normalmente.
 
