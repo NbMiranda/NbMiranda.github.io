@@ -11,7 +11,8 @@
     "ingest": "tsx scripts/ingest.ts",
     "typecheck": "tsc --noEmit",
     "knowledge:build": "tsx scripts/build-knowledge.ts",
-    "check:key": "tsx scripts/check-key.ts"
+    "check:key": "tsx scripts/check-key.ts",
+    "vercel-build": "npm run build"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",
