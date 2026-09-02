@@ -1,39 +1,78 @@
 # Portfólio — Nathan Barros Miranda
 
-Site estático (HTML + CSS + JS puro, zero dependências). Pronto pra Cloudflare Pages.
+[nbmiranda.github.io](https://nbmiranda.github.io)
 
-## Arquivos
-- `index.html` — estrutura da página
-- `styles.css` — tema preto/vermelho, responsivo
-- `main.js` — loader, partículas de fundo, typewriter, animações de scroll, jogo de reflexo
+Monorepo com as três partes do portfólio: o site em React, a API de domínio em
+Laravel e o serviço de IA em NestJS. Tudo roda em free tier, tudo é público.
 
-## Deploy no Cloudflare Pages
-1. Sobe a pasta em um repositório Git (ou usa upload direto no dashboard).
-2. Cloudflare Pages → Create project.
-3. Build command: **deixe vazio**. Output directory: **`/`** (raiz).
-4. Deploy.
-
-## Formulário de contato
-Usa [FormSubmit](https://formsubmit.co) — sem backend.
-
-**Primeiro envio precisa de ativação:** envie uma mensagem de teste pelo site.
-Você vai receber um e-mail do FormSubmit em `nathanbmiranda@hotmail.com`
-pedindo pra confirmar. Clique no link de confirmação e o formulário passa a
-funcionar normalmente.
-
-Para redirecionar o visitante a uma página própria depois do envio, adicione
-dentro do `<form>` em `index.html`:
-
-```html
-<input type="hidden" name="_next" value="https://SEUDOMINIO.com/obrigado.html">
+```
+.                       React 18 + TypeScript + Vite   → GitHub Pages
+├── apps/api-laravel    Laravel 13 + PostgreSQL + Pest → Render (Docker)
+└── apps/ai-nest        NestJS 11 + pgvector + LLM     → Vercel (serverless)
 ```
 
-## Jogo
-Reflex test em Canvas 2D. 30 segundos, alvos vermelhos valem 10 pontos,
-dourados valem 50 e dão +2s. Combo sobe até x8 e quebra quando você erra
-ou deixa um alvo sumir. Recorde salvo em `localStorage`.
+## Site (raiz)
 
-## Editar conteúdo
-- Telefone WhatsApp: procure por `5514997560495` no `index.html`
-- Textos do typewriter: array `roles` em `main.js`
-- Níveis das barras de skill: atributo `data-lvl` no `index.html`
+React + TypeScript, sem framework de UI: o tema preto/vermelho é CSS próprio e as
+animações são Canvas 2D na mão.
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # tsc --noEmit && vite build
+npm run preview
+```
+
+Variáveis (opcionais — veja `.env.example`):
+
+| Variável       | Efeito quando vazia                                    |
+|----------------|--------------------------------------------------------|
+| `VITE_API_URL` | O site usa os dados estáticos de `src/data/profile.ts`  |
+| `VITE_AI_URL`  | O chat RAG aparece desativado                           |
+
+Deploy automático: `.github/workflows/deploy.yml` builda e publica no GitHub Pages
+a cada push na `main`.
+
+### Estrutura
+
+```
+src/
+├── components/   seções da página (Hero, Sobre, Skills, IA, Arcade, Contato…)
+├── games/        arcade: reflexo, Markov, Q-learning, neuroevolução
+├── hooks/        loader, typewriter, partículas, reveal, scroll, magnético
+├── lib/api.ts    clientes das duas APIs (ambas opcionais)
+├── data/         conteúdo do site em um arquivo só
+└── styles/       CSS global
+```
+
+## Arcade — IA que roda no seu navegador
+
+Nenhum destes jogos gasta LLM: toda a inteligência é código próprio rodando no cliente.
+
+| Jogo                | Técnica                                    | Onde aprende                            |
+|---------------------|--------------------------------------------|------------------------------------------|
+| Teste de reflexo    | Canvas 2D, partículas, colisão             | —                                        |
+| Pedra/papel/tesoura | Cadeia de Markov de ordem 2                | `localStorage`                           |
+| Jogo da velha       | Q-learning tabular (α 0.35 · γ 0.95)       | `localStorage` + Q-table coletiva na API |
+| Snake               | MLP 8→12→3 + algoritmo genético            | `localStorage` (melhor genoma)           |
+
+Números medidos: o agente de jogo da velha ganha ~80% contra jogador aleatório depois
+de 20 mil partidas de self-play; a cobra sai de 3 para ~19 comidas em 60 gerações.
+
+## Chat RAG
+
+Seção **IA** do site → `POST /chat` no `apps/ai-nest` → embedding da pergunta →
+5 trechos mais próximos no pgvector → LLM responde em streaming (SSE), citando as fontes.
+A base de conhecimento é markdown versionado em `apps/ai-nest/src/knowledge/`.
+
+## Segurança
+
+- Nenhuma chave de API no front: os segredos vivem só nas variáveis de ambiente dos backends.
+- CORS restrito ao domínio do site nos dois serviços.
+- Throttle por IP em toda rota de escrita, teto diário de tokens no serviço de IA.
+- A Q-table coletiva aceita no máximo 100 estados por request, com valores truncados e
+  merge por média ponderada — um visitante sozinho não envenena a tabela.
+
+## Licença
+
+Código sob MIT. O conteúdo (textos, currículo, imagens) é do Nathan.
