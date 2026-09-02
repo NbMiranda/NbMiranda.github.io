@@ -1,0 +1,25 @@
+name: API (Laravel) tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/api-laravel/**', '.github/workflows/api-tests.yml']
+  pull_request:
+    paths: ['apps/api-laravel/**', '.github/workflows/api-tests.yml']
+
+jobs:
+  pest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api-laravel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo, pdo_sqlite, sqlite3
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: vendor/bin/pest
