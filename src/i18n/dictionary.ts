@@ -111,6 +111,18 @@ export const pt = {
     ] as [string, string][],
     ctaWpp: 'Quero uma dessas',
     ctaChat: 'Perguntar ao assistente',
+    agenora: {
+      badge: 'Produto próprio · no ar',
+      title: 'Agenora — agendamento de consultas pelo WhatsApp',
+      text: 'Sistema para clínicas: atende o paciente **a qualquer hora**, marca direto na agenda e pede confirmação no dia anterior. Fiquei com **arquitetura, back-end, front-end, integrações e deploy**; o Matheus Machado cuidou da **qualidade**, com automação de testes e IA.',
+      bullets: [
+        ['IA fora do comando', '— uma máquina de estados controla o fluxo; o LLM só interpreta o que o paciente escreve.'],
+        ['Atendimento humano', 'em fila no painel quando a conversa foge do esperado.'],
+        ['Google Agenda', 'sincronizado nos dois sentidos.'],
+        ['Painel PWA', 'com prontuário, agenda por profissional e acesso por perfil.']
+      ] as [string, string][],
+      cta: 'Conhecer o Agenora'
+    },
     cards: [
       {
         title: 'IA no trabalho',

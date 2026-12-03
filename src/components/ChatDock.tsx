@@ -10,6 +10,7 @@ export const openChat = () => dispatchEvent(new Event(OPEN_CHAT))
 
 export function ChatDock() {
   const [open, setOpen] = useState(false)
+  const [minimized, setMinimized] = useState(false)
   const t = useT()
   const { messages, busy, send, mode } = useChat()
   const [input, setInput] = useState('')
@@ -39,13 +40,16 @@ export function ChatDock() {
 
   return (
     <>
-      <div className={'dock' + (open ? ' open' : '')} role="dialog" aria-label={t.chat.title} aria-hidden={!open}>
+      <div className={'dock' + (open ? ' open' : '') + (minimized ? ' minimized' : '')} role="dialog" aria-label={t.chat.title} aria-hidden={!open}>
         <div className="dock-head">
           <span className="aichat-dot" />
           <div className="dock-title">
             <b>{t.chat.title}</b>
             <span>{mode === 'rag' ? t.chat.modeRag : t.chat.modeLocal}</span>
           </div>
+          <button className="dock-close" onClick={() => setMinimized((m) => !m)} aria-label={minimized ? t.chat.open : 'Minimizar'}>
+            {minimized ? '▢' : '—'}
+          </button>
           <button className="dock-close" onClick={() => setOpen(false)} aria-label={t.chat.close}>
             ✕
           </button>

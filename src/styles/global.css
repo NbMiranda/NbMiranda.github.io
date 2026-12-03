@@ -230,6 +230,7 @@ img{max-width:100%}
   background:rgba(255,43,43,.09);color:#ff8585;border:1px solid rgba(255,43,43,.18);
 }
 .ia-side{display:grid;gap:14px}
+.ia-product{margin-top:22px}
 .ia-card{
   border:1px solid var(--line);border-radius:var(--r);padding:22px;
   background:linear-gradient(160deg,var(--surface),#08080a);transition:.35s var(--ease);
@@ -649,13 +650,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .dock{
   position:fixed;right:26px;bottom:96px;z-index:959;width:min(400px,calc(100vw - 40px));
   display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,43,43,.06),var(--bg-2) 180px);
+  background:linear-gradient(180deg,rgba(255,43,43,.1),transparent 90px),var(--bg-2);
   border:1px solid rgba(255,43,43,.22);
   box-shadow:0 30px 80px rgba(0,0,0,.7);
   opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:100% 100%;
   transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s;
 }
 .dock.open{opacity:1;visibility:visible;transform:none}
+.dock.minimized .aichat-log,.dock.minimized .aichat-sugs,.dock.minimized .aichat-form,.dock.minimized .dock-wpp{display:none}
 .dock-head{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid var(--line)}
 .dock-title{display:flex;flex-direction:column;line-height:1.3;flex:1;min-width:0}
 .dock-title b{font-size:14px}

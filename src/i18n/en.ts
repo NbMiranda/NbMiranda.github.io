@@ -113,6 +113,18 @@ export const en: Dict = {
     ],
     ctaWpp: 'I want one of those',
     ctaChat: 'Ask the assistant',
+    agenora: {
+      badge: 'Own product · live',
+      title: 'Agenora — appointment booking over WhatsApp',
+      text: 'A system for clinics: it answers patients **at any hour**, books straight into the calendar and asks for confirmation the day before. I owned **architecture, back end, front end, integrations and deploy**; Matheus Machado took care of **quality**, with test automation and AI.',
+      bullets: [
+        ['AI is not in charge', '— a state machine drives the flow; the LLM only interprets what the patient writes.'],
+        ['Human handoff', 'through a queue in the dashboard when a conversation goes off script.'],
+        ['Google Calendar', 'two-way sync.'],
+        ['PWA dashboard', 'with medical records, per-professional calendars and role-based access.']
+      ],
+      cta: 'Visit Agenora'
+    },
     cards: [
       {
         title: 'AI at work',

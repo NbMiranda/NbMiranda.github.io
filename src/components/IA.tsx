@@ -70,6 +70,34 @@ export function IA() {
             ))}
           </div>
         </div>
+
+        <article className="ia-feature ia-product reveal">
+          <div className="ia-badge">
+            <span className="pulse-dot" /> {t.ia.agenora.badge}
+          </div>
+          <h3>{t.ia.agenora.title}</h3>
+          <RichText text={t.ia.agenora.text} />
+
+          <ul className="ia-list">
+            {t.ia.agenora.bullets.map(([label, rest]) => (
+              <li key={label}>
+                <b>{label}</b> {rest}
+              </li>
+            ))}
+          </ul>
+
+          <div className="ia-tags">
+            {['NestJS', 'WhatsApp', 'LLM', 'Google Calendar', 'PWA'].map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+
+          <div className="ia-actions">
+            <a href="https://agenora.com.br" target="_blank" rel="noopener" className="btn btn-primary" data-magnetic>
+              {t.ia.agenora.cta} <span>→</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   )
