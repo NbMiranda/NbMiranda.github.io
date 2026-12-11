@@ -108,7 +108,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="hero-stats">
+      <div className="hero-stats reveal">
         {heroStats.map((n, i) => (
           <div className="stat" key={i}>
             <b data-count={n}>0</b>
